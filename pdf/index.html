@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gabung PDF — WebTales</title>
+<meta name="description" content="Gabungkan PDF yang namanya sama atau serupa, misalnya 12602.PDF dan 12602 1.PDF, jadi satu file. Proses 100% di browser, file tidak diunggah.">
+<style>
+  :root{--hijau:#047857;--hijau2:#065f46;--teks:#111827;--redup:#6b7280;--garis:#e5e7eb;--latar:#f9fafb;--merah:#b91c1c}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--teks);background:#fff;line-height:1.5}
+  .bungkus{max-width:880px;margin:0 auto;padding:20px 16px 64px}
+  header{display:flex;align-items:baseline;gap:10px;padding:10px 0 4px}
+  header .merek{font-weight:800;letter-spacing:-.02em;font-size:18px}
+  header .merek span{color:var(--hijau)}
+  header small{color:var(--redup)}
+  h1{font-size:28px;line-height:1.2;margin:14px 0 6px;letter-spacing:-.02em}
+  .sub{color:var(--redup);margin:0 0 18px;max-width:640px}
+  .sub code{background:var(--latar);border:1px solid var(--garis);border-radius:6px;padding:1px 6px;font-size:.92em;color:var(--teks)}
+  #drop{border:2px dashed #a7b8b0;border-radius:12px;padding:34px 18px;text-align:center;background:var(--latar);cursor:pointer;transition:border-color .15s,background .15s}
+  #drop.lewat{border-color:var(--hijau);background:#ecfdf5}
+  #drop .besar{font-size:17px;font-weight:700;margin:0 0 4px}
+  #drop p{margin:0;color:var(--redup);font-size:14px}
+  .tombol{display:inline-block;border:1px solid var(--garis);background:#fff;color:var(--teks);border-radius:8px;padding:9px 14px;font-size:14px;font-weight:600;cursor:pointer}
+  .tombol:hover{border-color:#9ca3af}
+  .tombol.utama{background:var(--hijau);border-color:var(--hijau);color:#fff}
+  .tombol.utama:hover{background:var(--hijau2)}
+  .tombol:disabled{opacity:.5;cursor:not-allowed}
+  .tombol.kecil{padding:5px 10px;font-size:13px}
+  .baris{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+  .baris .spasi{flex:1}
+  .stat{font-size:14px;color:var(--redup)}
+  .stat b{color:var(--teks)}
+  label.cek{font-size:14px;display:inline-flex;gap:7px;align-items:center;cursor:pointer}
+  .grup{border:1px solid var(--garis);border-radius:12px;margin:0 0 12px;overflow:hidden}
+  .grup-kepala{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 14px;background:var(--latar);border-bottom:1px solid var(--garis)}
+  .grup-kepala .nama{font-weight:700;word-break:break-all}
+  .grup-kepala .info{color:var(--redup);font-size:13px}
+  .lencana{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:#d1fae5;color:var(--hijau2)}
+  .lencana.abu{background:#e5e7eb;color:#374151}
+  ol.berkas{list-style:none;margin:0;padding:6px 14px}
+  ol.berkas li{display:flex;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #f3f4f6;font-size:14px}
+  ol.berkas li:last-child{border-bottom:0}
+  ol.berkas .no{color:var(--redup);width:22px;text-align:right;flex:none}
+  ol.berkas .fn{flex:1;word-break:break-all}
+  ol.berkas .meta{color:var(--redup);font-size:12px;white-space:nowrap}
+  ol.berkas .mini{border:1px solid var(--garis);background:#fff;border-radius:6px;width:28px;height:28px;cursor:pointer;font-size:13px;line-height:1;flex:none}
+  ol.berkas .mini:hover{border-color:#9ca3af}
+  ol.berkas .mini.bahaya{color:var(--merah)}
+  .gagal{color:var(--merah);font-size:13px}
+  #progres{display:none;margin:14px 0}
+  #progres .rel{height:10px;background:#e5e7eb;border-radius:999px;overflow:hidden}
+  #progres .isi{height:100%;width:0;background:var(--hijau);transition:width .2s}
+  #progres p{font-size:13px;color:var(--redup);margin:6px 0 0}
+  .kosong{color:var(--redup);text-align:center;padding:22px 0;font-size:14px}
+  .catatan{border-top:1px solid var(--garis);margin-top:26px;padding-top:16px;color:var(--redup);font-size:13px}
+  .catatan b{color:var(--teks)}
+  footer{margin-top:28px;color:var(--redup);font-size:13px;text-align:center}
+  #melayang{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--garis);box-shadow:0 -4px 16px rgba(0,0,0,.08);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+  #melayang .dalam{max-width:880px;margin:0 auto}
+  #melayang .info{display:flex;gap:10px;align-items:baseline;font-size:13px;color:var(--redup);margin-bottom:8px;min-height:18px}
+  #melayang .info b{color:var(--teks)}
+  #melayang #progresMelayang{flex:1;text-align:right}
+  #melayang .aksi{display:flex;gap:8px}
+  #melayang .aksi .tombol{flex:1;padding:12px 10px;font-size:15px;text-align:center}
+  @media(max-width:560px){h1{font-size:24px} ol.berkas .meta{display:none}}
+</style>
+</head>
+<body>
+<div class="bungkus">
+  <header>
+    <div class="merek">Web<span>Tales</span></div>
+    <small>Alat PDF</small>
+  </header>
+
+  <h1>Gabung PDF yang namanya sama / serupa</h1>
+  <p class="sub">Contoh: <code>12602.PDF</code> dan <code>12602 1.PDF</code> otomatis jadi satu grup dan digabung jadi <code>12602.pdf</code>. Urutannya: file tanpa nomor dulu, lalu nomor 1, 2, 3, dan seterusnya. File boleh juga masih di dalam <b>ZIP</b> atau <b>RAR</b> — arsipnya dibuka otomatis di sini.</p>
+
+  <div id="drop" role="button" tabindex="0" aria-label="Pilih file PDF, ZIP, atau RAR">
+    <p class="besar">Tarik &amp; letakkan file PDF, ZIP, atau RAR di sini</p>
+    <p>atau klik untuk memilih. Bisa banyak file sekaligus, bisa juga satu folder penuh.</p>
+  </div>
+  <input type="file" id="pilihFile" accept="application/pdf,.pdf,.zip,.rar,.7z" multiple hidden>
+  <input type="file" id="pilihFolder" webkitdirectory multiple hidden>
+
+  <div class="baris">
+    <button class="tombol" id="btnFile" type="button">Pilih File (PDF / ZIP / RAR)</button>
+    <button class="tombol" id="btnFolder" type="button">Pilih Folder</button>
+    <button class="tombol" id="btnBersih" type="button">Hapus Semua</button>
+    <span class="spasi"></span>
+    <span class="stat" id="stat">Belum ada file</span>
+  </div>
+
+  <div class="baris">
+    <label class="cek"><input type="checkbox" id="cekTunggal" checked> File tunggal (tidak ada pasangannya) ikut dimasukkan ke ZIP apa adanya</label>
+  </div>
+
+  <div id="progres"><div class="rel"><div class="isi" id="progresIsi"></div></div><p id="progresTeks"></p></div>
+
+  <div id="hasil"></div>
+
+  <div class="baris" id="barisUnduh" style="display:none">
+    <button class="tombol utama" id="btnZip" type="button">Unduh Semua Hasil (.ZIP)</button>
+    <button class="tombol" id="btnSatu" type="button">Gabung SEMUA File Jadi 1 PDF</button>
+  </div>
+
+  <div class="catatan">
+    <p><b>Cara pengelompokan:</b> akhiran nomor dan tanda salinan dibuang dari nama file, lalu sisanya dibandingkan. Jadi nama-nama ini dianggap satu grup: <code>12602.PDF</code>, <code>12602 1.PDF</code>, <code>12602 2.PDF</code>, <code>12602 (1).PDF</code>, <code>12602-1.PDF</code>, <code>12602_1.PDF</code>, <code>12602 - Copy.PDF</code>. Kalau ada grup yang keliru, hapus file yang salah dari daftar (tombol ×) sebelum mengunduh.</p>
+    <p><b>Urutan halaman</b> di dalam grup mengikuti urutan file di daftar. Pakai tombol ↑ ↓ untuk mengubahnya bila perlu.</p>
+    <p><b>Arsip ZIP / RAR / 7z:</b> boleh diunggah langsung, isinya dibuka otomatis dan hanya PDF di dalamnya yang diambil (folder di dalam arsip juga ditelusuri). Arsip yang terkunci kata sandi tidak bisa dibuka — ekstrak dulu di HP/laptop, lalu unggah PDF-nya.</p>
+    <p><b>Privasi:</b> semua proses berjalan di browser kamu. File <b>tidak diunggah</b> ke server, tidak disimpan, dan hilang begitu tab ini ditutup.</p>
+  </div>
+
+  <footer>© 2026 WebTales · Gabung PDF v1.1.3</footer>
+</div>
+
+<div id="melayang" style="display:none">
+  <div class="dalam">
+    <div class="info"><span id="statMelayang"></span><span id="progresMelayang"></span></div>
+    <div class="aksi">
+      <button class="tombol utama" id="btnZipF" type="button">Unduh Semua Hasil (.ZIP)</button>
+      <button class="tombol" id="btnSatuF" type="button">Gabung SEMUA Jadi 1 PDF</button>
+    </div>
+  </div>
+</div>
+
+<script src="lib/pdf-lib.min.js"></script>
+<script src="lib/jszip.min.js"></script>
+<script>
+"use strict";
+const { PDFDocument } = PDFLib;
+
+/* ---------- Pengelompokan nama ---------- */
+// Buang akhiran nomor / salinan: "12602 1", "12602 (2)", "12602-3", "12602 - Copy" -> "12602"
+// Angka tahun (1900-2099) TIDAK dibuang, supaya "Laporan 2024" tidak berubah jadi "Laporan".
+function bukanTahun(n) { return !(n >= 1900 && n <= 2099); }
+function namaDasar(namaFile) {
+  const asli = namaFile.replace(/\.pdf$/i, "").trim().replace(/\s+/g, " ");
+  let s = asli;
+  for (let putaran = 0; putaran < 4; putaran++) {
+    let t = s.replace(/\s*\(\s*copy\s*\)$/i, "")
+             .replace(/[\s_\-.]+copy$/i, "")
+             .replace(/[\s_\-.]+salinan$/i, "").trim();
+    if (t && t !== s) { s = t; continue; }
+    const kurung = s.match(/^(.*?)\s*[\[(]\s*(\d+)\s*[\])]$/);
+    if (kurung && kurung[1].trim() && bukanTahun(parseInt(kurung[2], 10))) { s = kurung[1].trim(); continue; }
+    const angka = s.match(/^(.*?)[\s_\-.](\d+)$/);
+    if (angka && angka[1].trim() && bukanTahun(parseInt(angka[2], 10))) { s = angka[1].trim(); continue; }
+    break;
+  }
+  return s || asli;
+}
+// Kunci perbandingan: huruf kecil, pemisah diseragamkan jadi spasi
+function kunciGrup(namaFile) {
+  return namaDasar(namaFile).toLowerCase().replace(/[_\-.]+/g, " ").replace(/\s+/g, " ").trim();
+}
+// Nomor urut dari akhiran, untuk menyusun file di dalam grup. File persis nama dasar = 0.
+function nomorAkhir(namaFile, dasar) {
+  const mentah = namaFile.replace(/\.pdf$/i, "").trim();
+  if (mentah.toLowerCase() === dasar.toLowerCase()) return 0;
+  const m = mentah.match(/(\d+)\s*[\])]?\s*$/);
+  return m ? parseInt(m[1], 10) : 999;
+}
+function urutAlami(a, b) {
+  return a.localeCompare(b, "id", { numeric: true, sensitivity: "base" });
+}
+
+/* ---------- Keadaan ---------- */
+let berkas = []; // {id, file, nama, kunci, dasar, nomor, halaman (null=belum dicek), galat}
+let idBerikut = 1;
+
+const $ = (id) => document.getElementById(id);
+const drop = $("drop"), hasil = $("hasil"), stat = $("stat");
+
+function ukuran(n) {
+  if (n < 1024) return n + " B";
+  if (n < 1024 * 1024) return (n / 1024).toFixed(0) + " KB";
+  return (n / 1024 / 1024).toFixed(1) + " MB";
+}
+
+function namaSaja(nama) { return nama.split(/[\\/]/).pop(); }
+function tambahSatuPdf(file) {
+  const nama = namaSaja(file.name);
+  const dasar = namaDasar(nama);
+  berkas.push({
+    id: idBerikut++, file, nama,
+    kunci: kunciGrup(nama), dasar,
+    nomor: nomorAkhir(nama, dasar),
+    halaman: null, galat: null, buffer: null
+  });
+}
+
+// Buka ZIP pakai JSZip (sudah dipakai juga untuk membuat ZIP hasil)
+async function bukaZip(file) {
+  const zip = await JSZip.loadAsync(file);
+  const keluar = [];
+  for (const path of Object.keys(zip.files)) {
+    const entri = zip.files[path];
+    if (entri.dir) continue;
+    const blob = await entri.async("blob");
+    keluar.push(new File([blob], namaSaja(path), { type: "application/pdf" }));
+  }
+  return keluar;
+}
+
+// Buka RAR / 7z pakai libarchive (WASM), dimuat hanya saat pertama kali dibutuhkan
+let kelasArsip = null;
+async function bukaRar(file) {
+  if (!kelasArsip) {
+    const modul = await import("./lib/libarchive/main.js");
+    modul.Archive.init({ workerUrl: "lib/libarchive/dist/worker-bundle.js" });
+    kelasArsip = modul.Archive;
+  }
+  const arsip = await kelasArsip.open(file);
+  if (await arsip.hasEncryptedData()) throw new Error("arsip terkunci kata sandi");
+  const isi = await arsip.extractFiles();
+  const keluar = [];
+  (function jalan(o) {
+    for (const k of Object.keys(o)) {
+      const v = o[k];
+      if (v instanceof File) keluar.push(new File([v], namaSaja(v.name), { type: "application/pdf" }));
+      else if (v && typeof v === "object") jalan(v);
+    }
+  })(isi);
+  return keluar;
+}
+
+// Buka arsip apa pun: ZIP dicoba dulu pakai JSZip, kalau gagal (ZIP64, LZMA/BZip2,
+// isinya ternyata RAR tapi namanya .zip, dll) dicoba lagi pakai libarchive yang
+// membaca dari isi file, bukan dari akhiran namanya.
+async function bukaArsip(file) {
+  if (/\.zip$/i.test(file.name)) {
+    try { return await bukaZip(file); }
+    catch (e1) {
+      try { return await bukaRar(file); }
+      catch (e2) { throw new Error((e1.message || "zip gagal") + " / " + (e2.message || "mesin kedua gagal")); }
+    }
+  }
+  return await bukaRar(file);
+}
+
+async function tambahFile(daftar) {
+  let dilewati = 0, pesanGalat = "";
+  // Uraikan arsip (termasuk arsip di dalam arsip, maks. 2 tingkat)
+  async function urai(file, tingkat) {
+    try {
+      if (/\.pdf$/i.test(file.name) || file.type === "application/pdf") { tambahSatuPdf(file); return; }
+      if (tingkat < 2 && /\.(zip|rar|7z)$/i.test(file.name)) {
+        setProgres(30, "Membuka arsip " + file.name + " … (arsip besar butuh beberapa detik)");
+        for (const f of await bukaArsip(file)) await urai(f, tingkat + 1);
+        return;
+      }
+      dilewati++;
+    } catch (e) {
+      console.error("Gagal membuka arsip", file.name, e);
+      pesanGalat = "Arsip " + file.name + " tidak bisa dibuka: " +
+        (/password|encrypted|kata sandi|terkunci/i.test(e.message || "")
+          ? "arsip terkunci kata sandi. Ekstrak dulu di HP/laptop, lalu unggah PDF-nya."
+          : "file rusak atau format tidak didukung. (Sebab teknis: " + (e.message || e) + ")");
+    }
+  }
+  for (const file of [...daftar]) await urai(file, 0);
+  if (pesanGalat) setProgres(0, pesanGalat);
+  else if (dilewati > 0) setProgres(0, dilewati + " file dilewati karena bukan PDF / bukan arsip yang didukung.");
+  else if (daftar.length) { setProgres(0, ""); $("progres").style.display = "none"; }
+  await cekHalaman();
+  gambar();
+}
+
+async function cekHalaman() {
+  for (const b of berkas) {
+    if (b.halaman !== null || b.galat) continue;
+    try {
+      // Buffer tidak disimpan: untuk arsip besar (ratusan file) menyimpan salinan
+      // tiap PDF membuat memori HP cepat penuh. Saat menggabung, file dibaca lagi.
+      const buf = await b.file.arrayBuffer();
+      const doc = await PDFDocument.load(buf, { ignoreEncryption: true });
+      b.halaman = doc.getPageCount();
+    } catch (e) {
+      b.galat = "file rusak / terkunci, tidak bisa digabung";
+      b.halaman = 0;
+    }
+  }
+}
+
+function grupGrup() {
+  const peta = new Map();
+  for (const b of berkas) {
+    if (!peta.has(b.kunci)) peta.set(b.kunci, []);
+    peta.get(b.kunci).push(b);
+  }
+  const grup = [];
+  for (const [kunci, isi] of peta) {
+    isi.sort((x, y) => (x.nomor - y.nomor) || urutAlami(x.nama, y.nama));
+    // Nama hasil: pakai nama dasar dari file urutan pertama yang paling pendek (biasanya file induk)
+    const calon = [...isi].sort((x, y) => x.dasar.length - y.dasar.length)[0];
+    grup.push({ kunci, dasar: calon.dasar, isi });
+  }
+  grup.sort((a, b) => urutAlami(a.dasar, b.dasar));
+  return grup;
+}
+
+function gambar() {
+  const grup = grupGrup();
+  const jmlGabung = grup.filter(g => g.isi.length > 1);
+  const totalHalaman = berkas.reduce((a, b) => a + (b.halaman || 0), 0);
+  stat.innerHTML = berkas.length === 0 ? "Belum ada file"
+    : "<b>" + berkas.length + "</b> file · <b>" + grup.length + "</b> grup · <b>" + jmlGabung.length + "</b> grup akan digabung · " + totalHalaman + " halaman";
+  $("barisUnduh").style.display = berkas.length ? "flex" : "none";
+  $("melayang").style.display = berkas.length ? "block" : "none";
+  document.body.style.paddingBottom = berkas.length ? "132px" : "";
+  $("statMelayang").innerHTML = stat.innerHTML;
+  if (!berkas.length) { hasil.innerHTML = '<p class="kosong">Belum ada file. Tambahkan file PDF untuk mulai.</p>'; return; }
+
+  hasil.innerHTML = "";
+  for (const g of grup) {
+    const gabung = g.isi.length > 1;
+    const total = g.isi.reduce((a, b) => a + (b.halaman || 0), 0);
+    const kotak = document.createElement("div");
+    kotak.className = "grup";
+    const kepala = document.createElement("div");
+    kepala.className = "grup-kepala";
+    kepala.innerHTML = '<span class="nama"></span> <span class="lencana ' + (gabung ? "" : "abu") + '">' +
+      (gabung ? "digabung dari " + g.isi.length + " file" : "file tunggal") + '</span>' +
+      '<span class="info">' + total + ' halaman</span><span class="spasi" style="flex:1"></span>';
+    kepala.querySelector(".nama").textContent = g.dasar + ".pdf";
+    if (gabung) {
+      const btn = document.createElement("button");
+      btn.className = "tombol kecil utama"; btn.type = "button"; btn.textContent = "Unduh PDF Gabungan";
+      btn.onclick = async () => { btn.disabled = true; btn.textContent = "Menggabung…"; try { await unduhGrup(g); } finally { btn.disabled = false; btn.textContent = "Unduh PDF Gabungan"; } };
+      kepala.appendChild(btn);
+    }
+    kotak.appendChild(kepala);
+
+    const ol = document.createElement("ol");
+    ol.className = "berkas";
+    g.isi.forEach((b, i) => {
+      const li = document.createElement("li");
+      li.innerHTML = '<span class="no">' + (i + 1) + '.</span><span class="fn"></span>' +
+        '<span class="meta">' + (b.galat ? "" : (b.halaman + " hal · " + ukuran(b.file.size))) + '</span>';
+      li.querySelector(".fn").textContent = b.nama;
+      if (b.galat) { const s = document.createElement("span"); s.className = "gagal"; s.textContent = b.galat; li.appendChild(s); }
+      const naik = document.createElement("button"); naik.className = "mini"; naik.textContent = "↑"; naik.title = "Naikkan urutan"; naik.disabled = i === 0;
+      naik.onclick = () => { tukarDiGrup(g, i, i - 1); };
+      const turun = document.createElement("button"); turun.className = "mini"; turun.textContent = "↓"; turun.title = "Turunkan urutan"; turun.disabled = i === g.isi.length - 1;
+      turun.onclick = () => { tukarDiGrup(g, i, i + 1); };
+      const hapus = document.createElement("button"); hapus.className = "mini bahaya"; hapus.textContent = "×"; hapus.title = "Keluarkan file ini";
+      hapus.onclick = () => { berkas = berkas.filter(x => x.id !== b.id); gambar(); };
+      li.append(naik, turun, hapus);
+      ol.appendChild(li);
+    });
+    kotak.appendChild(ol);
+    hasil.appendChild(kotak);
+  }
+}
+// Urutan manual menimpa urutan nomor: beri nomor pecahan di antara tetangga
+function tukarDiGrup(g, i, j) {
+  const urut = g.isi;
+  const a = berkas.find(x => x.id === urut[i].id), b = berkas.find(x => x.id === urut[j].id);
+  const t = a.nomor; a.nomor = b.nomor; b.nomor = t;
+  // Samakan pemecah seri: pakai nama bertukar juga tidak cukup bila nomor sama; pakai urutan array global
+  const ia = berkas.indexOf(a), ib = berkas.indexOf(b);
+  berkas.splice(ia, 1); berkas.splice(ib, 0, a);
+  gambar();
+}
+
+/* ---------- Penggabungan ---------- */
+async function gabungDaftar(daftar) {
+  const keluar = await PDFDocument.create();
+  for (const b of daftar) {
+    if (b.galat) continue;
+    const sumber = await PDFDocument.load(b.buffer || await b.file.arrayBuffer(), { ignoreEncryption: true });
+    const halaman = await keluar.copyPages(sumber, sumber.getPageIndices());
+    halaman.forEach(h => keluar.addPage(h));
+  }
+  return keluar.save();
+}
+async function unduhGrup(g) {
+  const bytes = await gabungDaftar(g.isi);
+  simpanBlob(new Blob([bytes], { type: "application/pdf" }), g.dasar + ".pdf");
+}
+function simpanBlob(blob, nama) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = nama;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+function setProgres(persen, teks) {
+  $("progres").style.display = (persen > 0 || teks) ? "block" : "none";
+  $("progresIsi").style.width = persen + "%";
+  $("progresTeks").textContent = teks || "";
+  const pm = $("progresMelayang");
+  if (pm) pm.textContent = teks || "";
+}
+
+let sedangProses = false;
+function aturTombolUnduh(mati) {
+  for (const id of ["btnZip", "btnSatu", "btnZipF", "btnSatuF"]) {
+    const t = $(id); if (t) t.disabled = mati;
+  }
+}
+
+async function unduhZipSemua() {
+  if (sedangProses) return;
+  sedangProses = true; aturTombolUnduh(true);
+  const grup = grupGrup();
+  const zip = new JSZip();
+  let selesai = 0;
+  const totalKerja = grup.length;
+  try {
+    for (const g of grup) {
+      setProgres(Math.round(selesai / totalKerja * 100), "Menggabung " + g.dasar + ".pdf … (" + (selesai + 1) + "/" + totalKerja + ")");
+      if (g.isi.length > 1) {
+        zip.file(g.dasar + ".pdf", await gabungDaftar(g.isi));
+      } else if ($("cekTunggal").checked) {
+        const b = g.isi[0];
+        zip.file(b.nama, b.buffer || await b.file.arrayBuffer());
+      }
+      selesai++;
+    }
+    setProgres(100, "Membuat file ZIP …");
+    const blob = await zip.generateAsync({ type: "blob" });
+    simpanBlob(blob, "pdf-tergabung.zip");
+    setProgres(100, "Selesai. ZIP berisi " + Object.keys(zip.files).length + " file.");
+  } catch (e) {
+    setProgres(0, "Gagal: " + e.message);
+  } finally {
+    sedangProses = false; aturTombolUnduh(false);
+  }
+}
+
+async function gabungSemuaSatu() {
+  if (sedangProses) return;
+  sedangProses = true; aturTombolUnduh(true);
+  const urut = [...berkas].sort((a, b) => urutAlami(a.nama, b.nama));
+  setProgres(50, "Menggabung semua file jadi satu PDF …");
+  try {
+    const bytes = await gabungDaftar(urut);
+    simpanBlob(new Blob([bytes], { type: "application/pdf" }), "semua-tergabung.pdf");
+    setProgres(100, "Selesai: semua-tergabung.pdf");
+  } catch (e) { setProgres(0, "Gagal: " + e.message); }
+  finally { sedangProses = false; aturTombolUnduh(false); }
+}
+
+$("btnZip").onclick = unduhZipSemua;
+$("btnZipF").onclick = unduhZipSemua;
+$("btnSatu").onclick = gabungSemuaSatu;
+$("btnSatuF").onclick = gabungSemuaSatu;
+
+/* ---------- Masukan file ---------- */
+drop.addEventListener("click", () => $("pilihFile").click());
+drop.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") $("pilihFile").click(); });
+$("btnFile").onclick = () => $("pilihFile").click();
+$("btnFolder").onclick = () => $("pilihFolder").click();
+$("pilihFile").onchange = e => { tambahFile([...e.target.files]); e.target.value = ""; };
+$("pilihFolder").onchange = e => { tambahFile([...e.target.files]); e.target.value = ""; };
+$("btnBersih").onclick = () => { berkas = []; setProgres(0, ""); $("progres").style.display = "none"; gambar(); };
+["dragenter", "dragover"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("lewat"); }));
+["dragleave", "drop"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove("lewat"); }));
+drop.addEventListener("drop", async e => {
+  const item = [...(e.dataTransfer.items || [])];
+  const file = item.length && item[0].webkitGetAsEntry ? await kumpulkanDrop(e.dataTransfer) : [...e.dataTransfer.files];
+  tambahFile(file);
+});
+// Tarik folder: telusuri entri secara rekursif
+async function kumpulkanDrop(dt) {
+  const entri = [...dt.items].map(i => i.webkitGetAsEntry && i.webkitGetAsEntry()).filter(Boolean);
+  const hasilFile = [];
+  async function jalan(e) {
+    if (e.isFile) { await new Promise(res => e.file(f => { hasilFile.push(f); res(); }, res)); }
+    else if (e.isDirectory) {
+      const pembaca = e.createReader();
+      let batch;
+      do { batch = await new Promise(res => pembaca.readEntries(res, () => res([]))); for (const anak of batch) await jalan(anak); } while (batch.length);
+    }
+  }
+  for (const e of entri) await jalan(e);
+  return hasilFile;
+}
+
+gambar();
+</script>
+</body>
+</html>
