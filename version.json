@@ -1,7 +1,7 @@
 {
-  "kode": 74,
-  "nama": "0.29.0",
+  "kode": 75,
+  "nama": "0.30.0",
   "urlApk": "https://raw.githubusercontent.com/adnanmaulana1/avoera-releases/main/avoera.apk",
   "urlApk32": "https://raw.githubusercontent.com/adnanmaulana1/avoera-releases/main/avoera-32.apk",
-  "catatan": "Baru: halaman Cabang (Pengaturan → Cabang) dengan tombol Tarik Semua Data agar data antar cabang sinkron, dan satuan resep gram/ml — takaran per porsi bahan kg/liter kini ditulis dalam gram/ml."
+  "catatan": "HPP & Margin ditingkatkan: saringan Belum Ada Resep, biaya kemasan dine-in/take-away + penyusutan (waste) masuk HPP, ambang margin standar F&B (Tipis <50%, Tebal ≥65%), simulasi harga ojol, matriks menu engineering, dan konfirmasi sebelum ganti harga."
 }
