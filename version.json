@@ -1,7 +1,1 @@
-{
-  "kode": 75,
-  "nama": "0.30.0",
-  "urlApk": "https://raw.githubusercontent.com/adnanmaulana1/avoera-releases/main/avoera.apk",
-  "urlApk32": "https://raw.githubusercontent.com/adnanmaulana1/avoera-releases/main/avoera-32.apk",
-  "catatan": "HPP & Margin ditingkatkan: saringan Belum Ada Resep, biaya kemasan dine-in/take-away + penyusutan (waste) masuk HPP, ambang margin standar F&B (Tipis <50%, Tebal ≥65%), simulasi harga ojol, matriks menu engineering, dan konfirmasi sebelum ganti harga."
-}
+{"catatan":"Wizard Gabung Usaha: pemasangan baru di HP lain sekarang memuat seluruh cabang dari awan, pilih cabang untuk HP itu (atau cabang baru), lalu masuk memakai PIN usaha — semua data ikut turun. Hash PIN usaha kini tersimpan di awan agar pemeriksaan itu bisa dilakukan.","kode":76,"nama":"0.31.0","urlApk":"https://raw.githubusercontent.com/adnanmaulana1/avoera-releases/main/avoera.apk","urlApk32":"https://raw.githubusercontent.com/adnanmaulana1/avoera-releases/main/avoera-32.apk"}
