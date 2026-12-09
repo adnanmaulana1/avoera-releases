@@ -1,7 +1,7 @@
 {
-  "catatan": "Perbaikan penting: edit Pengeluaran dan Pemasukan sekarang tersimpan dengan benar, dan Tutup Kasir berfungsi normal. Sebelumnya perubahan tertimpa salinan lama dari server saat sinkron. Update ini TIDAK menghapus produk dan bahan yang sudah diisi.",
-  "kode": 87,
-  "nama": "0.41.0",
+  "catatan": "Baru: tombol Tutup Kasir sekarang ada langsung di halaman Kasir (pojok kanan atas), tidak perlu membuka halaman Sesi Kasir dulu. Termasuk perbaikan 0.41.0: edit Pengeluaran/Pemasukan tersimpan benar dan Tutup Kasir berfungsi normal. Update TIDAK menghapus produk dan bahan.",
+  "kode": 88,
+  "nama": "0.42.0",
   "urlApk": "https://raw.githubusercontent.com/adnanmaulana1/avoera-releases/main/avoera.apk",
   "urlApk32": "https://raw.githubusercontent.com/adnanmaulana1/avoera-releases/main/avoera-32.apk"
 }
