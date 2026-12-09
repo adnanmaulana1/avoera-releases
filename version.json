@@ -1,1 +1,7 @@
-{"catatan":"Sekarang ada VARIAN menu: tiap menu bisa punya pilihan ukuran (misal 3 ukuran cup), tiap varian punya harga dan resep sendiri, jadi HPP dan marginnya dihitung sendiri-sendiri. Menu yang sudah terlanjur diisi bisa diubah jadi varian pertama lewat tombol Jadikan Varian di editor menu.","kode":86,"nama":"0.40.0","urlApk":"https://raw.githubusercontent.com/adnanmaulana1/avoera-releases/main/avoera.apk","urlApk32":"https://raw.githubusercontent.com/adnanmaulana1/avoera-releases/main/avoera-32.apk"}
+{
+  "catatan": "Perbaikan penting: edit Pengeluaran dan Pemasukan sekarang tersimpan dengan benar, dan Tutup Kasir berfungsi normal. Sebelumnya perubahan tertimpa salinan lama dari server saat sinkron. Update ini TIDAK menghapus produk dan bahan yang sudah diisi.",
+  "kode": 87,
+  "nama": "0.41.0",
+  "urlApk": "https://raw.githubusercontent.com/adnanmaulana1/avoera-releases/main/avoera.apk",
+  "urlApk32": "https://raw.githubusercontent.com/adnanmaulana1/avoera-releases/main/avoera-32.apk"
+}
