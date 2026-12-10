@@ -1,5 +1,5 @@
 {
-  "catatan": "Perbaikan Tutup Kasir (lagi, dan kali ini akarnya beda): sesi yang ditutup saat sinkron otomatis sedang berjalan tidak lagi dibuka kembali oleh hasil sinkron lama. Tombol di halaman Kasir sekarang berubah mengikuti keadaan: terbuka = Tutup Kasir, tertutup = Buka Kasir. Termasuk semua perbaikan 0.41.0-0.44.0. Update TIDAK menghapus produk dan bahan.",
+  "catatan": "Ada perbaikan buat Tutup Kasir yang kemarin bermasalah, sekarang harusnya sudah normal lagi. Tombol di halaman Kasir juga berubah ngikutin keadaan: lagi buka tulisannya Tutup Kasir, sudah ditutup jadi Buka Kasir. Update seperti biasa ya — produk dan bahan aman, tidak ada yang terhapus.",
   "kode": 91,
   "nama": "0.45.0",
   "urlApk": "https://raw.githubusercontent.com/adnanmaulana1/avoera-releases/main/avoera.apk",
