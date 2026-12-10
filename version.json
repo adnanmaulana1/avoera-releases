@@ -1,7 +1,7 @@
 {
-  "catatan": "Ada perbaikan buat Tutup Kasir yang kemarin bermasalah, sekarang harusnya sudah normal lagi. Tombol di halaman Kasir juga berubah ngikutin keadaan: lagi buka tulisannya Tutup Kasir, sudah ditutup jadi Buka Kasir. Update seperti biasa ya — produk dan bahan aman, tidak ada yang terhapus.",
-  "kode": 91,
-  "nama": "0.45.0",
+  "catatan": "Sesi kasir yang kemarin menumpuk sudah dibereskan. Sekarang kasir tidak bisa dibuka dobel — kalau masih ada sesi yang belum ditutup, Buka Kasir tidak jalan, jadi tidak menumpuk lagi. Status sesi di Pengaturan sekarang ada tanggalnya juga. Update seperti biasa ya — produk dan bahan aman, tidak ada yang terhapus.",
+  "kode": 92,
+  "nama": "0.46.0",
   "urlApk": "https://raw.githubusercontent.com/adnanmaulana1/avoera-releases/main/avoera.apk",
   "urlApk32": "https://raw.githubusercontent.com/adnanmaulana1/avoera-releases/main/avoera-32.apk"
 }
