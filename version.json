@@ -1,7 +1,7 @@
 {
-  "catatan": "Sekarang ada login kasir pakai PIN, jadi jelas siapa yang pegang kasir tiap shift. Kalau kasir kemarin lupa ditutup, pas aplikasi dibuka langsung diingatkan biar bisa ditutup saat itu juga. Update seperti biasa ya — produk dan bahan aman, tidak ada yang terhapus.",
-  "kode": 96,
-  "nama": "0.50.0",
+  "catatan": "Ada perbaikan penting: kemarin ada kasir yang sudah ditutup tapi muncul lagi seperti belum tertutup. Sekarang sudah dibereskan, tutup kasir harusnya langsung tercatat. Update seperti biasa ya — produk dan bahan aman, tidak ada yang terhapus.",
+  "kode": 97,
+  "nama": "0.50.1",
   "urlApk": "https://raw.githubusercontent.com/adnanmaulana1/avoera-releases/main/avoera.apk",
   "urlApk32": "https://raw.githubusercontent.com/adnanmaulana1/avoera-releases/main/avoera-32.apk"
 }
