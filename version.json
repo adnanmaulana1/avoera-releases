@@ -1,7 +1,7 @@
 {
-  "catatan": "Buka Kasir sekarang tampil satu halaman penuh, tidak pakai popup lagi. Lebih lega, pilihan uang modalnya juga besar-besar. Update seperti biasa ya — produk dan bahan aman, tidak ada yang terhapus.",
-  "kode": 95,
-  "nama": "0.49.0",
+  "catatan": "Sekarang ada login kasir pakai PIN, jadi jelas siapa yang pegang kasir tiap shift. Kalau kasir kemarin lupa ditutup, pas aplikasi dibuka langsung diingatkan biar bisa ditutup saat itu juga. Update seperti biasa ya — produk dan bahan aman, tidak ada yang terhapus.",
+  "kode": 96,
+  "nama": "0.50.0",
   "urlApk": "https://raw.githubusercontent.com/adnanmaulana1/avoera-releases/main/avoera.apk",
   "urlApk32": "https://raw.githubusercontent.com/adnanmaulana1/avoera-releases/main/avoera-32.apk"
 }
