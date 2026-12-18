@@ -1,7 +1,7 @@
 {
-  "catatan": "Sekarang ada pembagian peran Owner dan Kasir. Kasir fokus jualan, buka-tutup kasir, dan dapur; urusan harga, margin, laporan, dan pengaturan khusus Owner. Batal atau refund transaksi minta PIN Owner. Update seperti biasa ya — produk dan bahan aman, tidak ada yang terhapus.",
-  "kode": 99,
-  "nama": "0.52.0",
+  "catatan": "Sinkron antar perangkat diperbaiki besar-besaran: sekarang tiap sesi kasir dan data lain disimpan sendiri-sendiri di server, jadi perangkat yang sinkron berbarengan tidak saling menimpa lagi. Update seperti biasa ya — produk dan bahan aman, tidak ada yang terhapus.",
+  "kode": 100,
+  "nama": "0.53.0",
   "urlApk": "https://raw.githubusercontent.com/adnanmaulana1/avoera-releases/main/avoera.apk",
   "urlApk32": "https://raw.githubusercontent.com/adnanmaulana1/avoera-releases/main/avoera-32.apk"
 }
