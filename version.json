@@ -1,7 +1,7 @@
 {
-  "catatan": "Login kasir sekarang satu akun satu perangkat: kalau akun sedang masuk di HP/tablet lain, tidak bisa masuk di perangkat lain sebelum keluar dulu, jadi data antar perangkat tidak bentrok lagi. Owner bisa melihat perangkat mana saja yang sedang masuk dan riwayatnya di Pengaturan. Update seperti biasa ya — produk dan bahan aman, tidak ada yang terhapus.",
-  "kode": 102,
-  "nama": "0.55.0",
+  "catatan": "Perbaikan kecil di login dan pengaturan perangkat supaya makin rapi dan aman. Update seperti biasa ya — produk dan bahan aman, tidak ada yang terhapus.",
+  "kode": 103,
+  "nama": "0.56.0",
   "urlApk": "https://raw.githubusercontent.com/adnanmaulana1/avoera-releases/main/avoera.apk",
   "urlApk32": "https://raw.githubusercontent.com/adnanmaulana1/avoera-releases/main/avoera-32.apk"
 }
