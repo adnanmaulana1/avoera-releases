@@ -1,7 +1,7 @@
 {
-  "catatan": "Kasir sekarang bisa mencatat pengeluaran sendiri, misalnya beli bahan mendadak pakai uang laci, dan tercatat siapa yang mencatatnya. Menu Laporan Transaksi juga ganti nama jadi Laporan Penjualan biar lebih jelas. Update seperti biasa ya — produk dan bahan aman, tidak ada yang terhapus.",
-  "kode": 104,
-  "nama": "0.57.0",
+  "catatan": "Foto produk sekarang ikut tersimpan di awan: foto yang dipasang dari satu HP/tablet akan muncul juga di perangkat lain, dan foto lama yang sudah ada ikut terunggah sendiri. Logo usaha juga sama. Update seperti biasa ya — produk dan bahan aman, tidak ada yang terhapus.",
+  "kode": 105,
+  "nama": "0.58.0",
   "urlApk": "https://raw.githubusercontent.com/adnanmaulana1/avoera-releases/main/avoera.apk",
   "urlApk32": "https://raw.githubusercontent.com/adnanmaulana1/avoera-releases/main/avoera-32.apk"
 }
