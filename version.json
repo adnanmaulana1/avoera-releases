@@ -1,7 +1,7 @@
 {
-  "catatan": "Foto produk sekarang ikut tersimpan di awan: foto yang dipasang dari satu HP/tablet akan muncul juga di perangkat lain, dan foto lama yang sudah ada ikut terunggah sendiri. Logo usaha juga sama. Update seperti biasa ya — produk dan bahan aman, tidak ada yang terhapus.",
-  "kode": 105,
-  "nama": "0.58.0",
+  "catatan": "Tutup Kasir sekarang menghitung QRIS sekalian: ada isian potongan QRIS, lalu kelihatan QRIS bersih yang masuk rekening dan total keseluruhannya di bagian bawah. Update seperti biasa ya — produk dan bahan aman, tidak ada yang terhapus.",
+  "kode": 106,
+  "nama": "0.59.0",
   "urlApk": "https://raw.githubusercontent.com/adnanmaulana1/avoera-releases/main/avoera.apk",
   "urlApk32": "https://raw.githubusercontent.com/adnanmaulana1/avoera-releases/main/avoera-32.apk"
 }
