@@ -1,7 +1,7 @@
 {
-  "catatan": "Perbaikan tambah bahan per varian yang kemarin tidak mau tersimpan — sekarang bahan resep tiap varian bisa diisi dan tersimpan seperti biasa. Update seperti biasa ya — produk dan bahan aman, tidak ada yang terhapus.",
-  "kode": 107,
-  "nama": "0.60.0",
+  "catatan": "Sekarang ada Reset Penjualan di Pengaturan: pilih rentang tanggalnya, lihat dulu berapa transaksi yang akan terhapus, lalu konfirmasi. Stok bahan dari penjualan yang direset ikut dikembalikan. Update seperti biasa ya — produk dan bahan aman, tidak ada yang terhapus.",
+  "kode": 108,
+  "nama": "0.61.0",
   "urlApk": "https://raw.githubusercontent.com/adnanmaulana1/avoera-releases/main/avoera.apk",
   "urlApk32": "https://raw.githubusercontent.com/adnanmaulana1/avoera-releases/main/avoera-32.apk"
 }
