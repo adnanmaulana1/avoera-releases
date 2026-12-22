@@ -1,7 +1,7 @@
 {
-  "catatan": "Sekarang ada Reset Penjualan di Pengaturan: pilih rentang tanggalnya, lihat dulu berapa transaksi yang akan terhapus, lalu konfirmasi. Stok bahan dari penjualan yang direset ikut dikembalikan. Update seperti biasa ya — produk dan bahan aman, tidak ada yang terhapus.",
-  "kode": 108,
-  "nama": "0.61.0",
+  "catatan": "Perbaikan laporan dan stok: nilai di semua laporan sekarang format rupiah, HPP laba rugi terbaca dari resep, barang masuk tidak hilang lagi, pengeluaran lama bisa dihapus, dan ada laporan penjualan per kategori dan per faktur. Update seperti biasa ya — produk dan bahan aman, tidak ada yang terhapus.",
+  "kode": 109,
+  "nama": "0.62.0",
   "urlApk": "https://raw.githubusercontent.com/adnanmaulana1/avoera-releases/main/avoera.apk",
   "urlApk32": "https://raw.githubusercontent.com/adnanmaulana1/avoera-releases/main/avoera-32.apk"
 }
