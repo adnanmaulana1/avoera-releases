@@ -1,7 +1,7 @@
 {
-  "catatan": "Perbaikan laporan dan stok: nilai di semua laporan sekarang format rupiah, HPP laba rugi terbaca dari resep, barang masuk tidak hilang lagi, pengeluaran lama bisa dihapus, dan ada laporan penjualan per kategori dan per faktur. Update seperti biasa ya — produk dan bahan aman, tidak ada yang terhapus.",
-  "kode": 109,
-  "nama": "0.62.0",
+  "catatan": "Sinkron menu dan pengaturan sekarang aman dari tertimpa perangkat yang datanya lama. Di Laporan Arus Stok, ketuk bahan untuk melihat rincian peristiwanya, dan ada total rupiah plus harga rata-rata per kloter di samping Bersih, terhubung ke laporan lain. Update seperti biasa ya — produk dan bahan aman, tidak ada yang terhapus.",
+  "kode": 110,
+  "nama": "0.62.1",
   "urlApk": "https://raw.githubusercontent.com/adnanmaulana1/avoera-releases/main/avoera.apk",
   "urlApk32": "https://raw.githubusercontent.com/adnanmaulana1/avoera-releases/main/avoera-32.apk"
 }
