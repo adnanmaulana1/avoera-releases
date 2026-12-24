@@ -1,7 +1,7 @@
 {
-  "catatan": "Sinkron menu dan pengaturan sekarang aman dari tertimpa perangkat yang datanya lama. Di Laporan Arus Stok, ketuk bahan untuk melihat rincian peristiwanya, dan ada total rupiah plus harga rata-rata per kloter di samping Bersih, terhubung ke laporan lain. Update seperti biasa ya — produk dan bahan aman, tidak ada yang terhapus.",
-  "kode": 110,
-  "nama": "0.62.1",
+  "catatan": "Ada Reset Stok: semua stok dinolkan untuk input dari awal, nama bahan tetap. Pengeluaran sekarang bisa dihapus dari Laporan Laba Rugi dan hapusnya tidak muncul lagi. Hitungan HPP yang kemarin meledak juga sudah diperbaiki. Update seperti biasa ya — produk dan bahan aman, tidak ada yang terhapus.",
+  "kode": 111,
+  "nama": "0.62.2",
   "urlApk": "https://raw.githubusercontent.com/adnanmaulana1/avoera-releases/main/avoera.apk",
   "urlApk32": "https://raw.githubusercontent.com/adnanmaulana1/avoera-releases/main/avoera-32.apk"
 }
